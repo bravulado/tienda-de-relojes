@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos | Gestión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">CHRONOS</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>Ver tienda</span>
+                </a>
+                <a href="#" class="nav-item active" id="navAddProduct">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                    </svg>
+                    <span>Productos</span>
+                </a>
+                <a href="#" class="nav-item" id="navReviews">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <span>Reseñas</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-details">
+                        <span class="admin-name">Admin</span>
+                        <span class="admin-role">Administrador</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>Panel de Control</h1>
+                    <p>Gestiona tu inventario de relojes</p>
+                </div>
+            </header>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon products-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalProducts">0</span>
+                        <span class="stat-label">Productos</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stock-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalStock">0</span>
+                        <span class="stat-label">En Stock</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalValue">€0</span>
+                        <span class="stat-label">Valor Inventario</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon reviews-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalReviews">0</span>
+                        <span class="stat-label">Reseñas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-toolbar">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="search" id="searchProducts" placeholder="Buscar productos..." aria-label="Buscar productos">
+                    <button class="search-clear" id="clearSearch" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="toolbar-actions">
+                    <select id="sortProducts" class="sort-select" aria-label="Ordenar productos">
+                        <option value="name-asc">Nombre A-Z</option>
+                        <option value="name-desc">Nombre Z-A</option>
+                        <option value="price-asc">Precio menor</option>
+                        <option value="price-desc">Precio mayor</option>
+                        <option value="stock-asc">Menos stock</option>
+                        <option value="stock-desc">Más stock</option>
+                    </select>
+                    <button class="btn-add" id="btnAddNew">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        <span>Nuevo producto</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-section">
+                <div class="section-header">
+                    <h2>Productos</h2>
+                    <span class="product-count" id="productCount">0 productos</span>
+                </div>
+                <div class="products-grid" id="productsGrid"></div>
+                <div class="empty-state" id="emptyState" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                    <h3>No se encontraron productos</h3>
+                    <p>Intenta con otra búsqueda o agrega un nuevo producto</p>
+                </div>
+            </div>
+
+            <div class="form-panel" id="formPanel">
+                <div class="form-header">
+                    <h2 id="formTitle">Agregar reloj</h2>
+                    <button class="btn-close" id="btnCloseForm">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="name">Nombre del reloj</label>
+                            <input type="text" id="name" placeholder="Ej: Perpetual One" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="brand">Marca</label>
+                            <input type="text" id="brand" placeholder="Ej: Maison Elite" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="price">Precio (€)</label>
+                            <input type="number" id="price" placeholder="2450" min="0" step="50" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="category">Categoría</label>
+                            <select id="category" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="classic">Clásico</option>
+                                <option value="sport">Deportivo</option>
+                                <option value="luxury">Lujo</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="stock">Stock (unidades)</label>
+                            <input type="number" id="stock" placeholder="10" min="0" value="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="features">Características (una por línea)</label>
+                            <textarea id="features" rows="4" placeholder="Ej:&#10;Movimiento automático&#10;Caja de acero inoxidable&#10;Resistencia al agua 100m"></textarea>
+                        </div>
+                        <div class="form-field full">
+                            <label>Colores disponibles (nombre + hex, uno por línea)</label>
+                            <textarea id="colors" rows="3" placeholder="Ej:&#10;Oro Rose #B76E79&#10;Plata #C0C0C0&#10;Negro #1A1A1A"></textarea>
+                        </div>
+                        <div class="form-field full">
+                            <label for="image">Imagen</label>
+                            <div class="image-upload">
+                                <input type="url" id="image" placeholder="URL de imagen" required>
+                                <div class="image-preview" id="imagePreview" hidden>
+                                    <img id="previewImg" src="" alt="Preview">
+                                    <button type="button" class="btn-remove-img" id="removeImage">&times;</button>
+                                </div>
+                                <div class="drop-zone" id="dropZone">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>Arrastra una imagen aquí</span>
+                                    <span class="drop-zone-sub">o haz clic para seleccionar</span>
+                                </div>
+                                <input type="file" id="fileInput" accept="image/*" hidden>
+                            </div>
+                        </div>
+                        <div class="form-field full">
+                            <label for="description">Descripción</label>
+                            <textarea id="description" rows="3" placeholder="Detalles del producto..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btnCancel">Cancelar</button>
+                        <button type="submit" class="btn-save" id="btnSave">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+            <section class="reviews-section" id="reviewsSection">
+                <div class="reviews-header">
+                    <h2>Gestionar Reseñas</h2>
+                    <p class="reviews-hint">Aquí puedes ver y eliminar reseñas de usuarios</p>
+                </div>
+                <div class="reviews-toolbar">
+                    <select id="filterReviewsProduct" class="filter-select">
+                        <option value="all">Todos los productos</option>
+                    </select>
+                </div>
+                <div class="reviews-list" id="reviewsList"></div>
+                <div class="empty-state" id="emptyReviews" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <h3>No hay reseñas</h3>
+                    <p>Las reseñas de los clientes aparecerán aquí</p>
+                </div>
+            </section>
+
+            <div class="preset-section">
+                <div class="preset-header">
+                    <span>Imágenes rápidas</span>
+                    <span class="preset-hint">Haz clic para usar en el formulario</span>
+                </div>
+                <div class="preset-gallery">
+                    <div class="preset-img" data-url="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80">
+                        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200&q=80" alt="">
+                    </div>
+                    <div class="preset-img" data-url="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80">
+                        <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=200&q=80" alt="">
+                    </div>
+                    <div class="preset-img" data-url="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=600&q=80">
+                        <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=200&q=80" alt="">
+                    </div>
+                    <div class="preset-img" data-url="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=600&q=80">
+                        <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=200&q=80" alt="">
+                    </div>
+                    <div class="preset-img" data-url="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&q=80">
+                        <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=200&q=80" alt="">
+                    </div>
+                    <div class="preset-img" data-url="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=600&q=80">
+                        <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?w=200&q=80" alt="">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-icon danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <h3>¿Eliminar producto?</h3>
+            <p>Esta acción no se puede deshacer. El producto se eliminará permanentemente.</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelDelete">Cancelar</button>
+                <button class="btn-delete-confirm" id="confirmDelete">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

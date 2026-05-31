@@ -1,0 +1,6 @@
+# Netlify redirects file
+# If you use a custom domain, uncomment the line below:
+# https://www.yourdomain.com/* https://yourdomain.com/:splat 301!
+
+# SPA fallback if needed
+# /* /index.html 200

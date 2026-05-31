@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONOS | Relojes de Lujo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>">
+</head>
+<body>
+    <a href="#collection" class="sr-only">Saltar al contenido principal</a>
+    <header class="header" id="header" role="banner">
+        <nav class="nav" role="navigation" aria-label="Navegación principal">
+            <a href="#hero" class="logo" aria-label="Chronos - Inicio">CHRONOS</a>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="#hero" role="menuitem">Inicio</a></li>
+                <li role="none"><a href="#collection" role="menuitem">Colección</a></li>
+                <li role="none"><a href="#about" role="menuitem">Nosotros</a></li>
+                <li role="none"><a href="#contact" role="menuitem">Contacto</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="account-btn" id="accountBtn" aria-label="Mi cuenta" aria-expanded="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+                <button class="wishlist-btn" id="wishlistBtn" aria-label="Ver favoritos" aria-expanded="false" aria-controls="wishlistSidebar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="wishlist-badge" id="wishlistBadge" aria-live="polite">0</span>
+                </button>
+                <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito" aria-expanded="false" aria-controls="cartSidebar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M6 6h15l-1.5 9h-12z"/>
+                        <circle cx="9" cy="20" r="1"/>
+                        <circle cx="18" cy="20" r="1"/>
+                        <path d="M6 6L5 3H2"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero" aria-labelledby="hero-title" style="padding-top: 80px;">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1 class="hero-title" id="hero-title">Timeless Elegance</h1>
+                <p class="hero-subtitle">Donde cada segundo cuenta</p>
+                <a href="#collection" class="btn btn-outline">Descubre la colección</a>
+            </div>
+        </section>
+
+        <section class="collection" id="collection" aria-labelledby="collection-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="collection-title">La Colección</h2>
+                    <p>Piezas exclusivas seleccionadas para los más exigentes</p>
+                </header>
+                <div class="search-bar" role="search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="search" id="searchInput" class="search-input" placeholder="Buscar relojes..." aria-label="Buscar productos">
+                    <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="filters" id="filters" role="group" aria-label="Filtrar productos por categoría">
+                    <button class="filter-btn active" data-category="all" aria-pressed="true">Todos</button>
+                    <button class="filter-btn" data-category="classic" aria-pressed="false">Clásico</button>
+                    <button class="filter-btn" data-category="sport" aria-pressed="false">Deportivo</button>
+                    <button class="filter-btn" data-category="luxury" aria-pressed="false">Lujo</button>
+                </div>
+                <div class="products-grid" id="productsGrid" role="list" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-content">
+                    <h2 id="about-title">Nuestra Esencia</h2>
+                    <p>En Chronos, creemos que un reloj es más que un instrumento para medir el tiempo. Es una declaración de estilo, un compañero de momentos importantes, una pieza que trasciende generaciones.</p>
+                    <p>Cada pieza en nuestra colección ha sido seleccionada personalmente, representando la excelencia relojera suiza e italiana.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="contact-title">Contacto</h2>
+                    <p>¿Tienes preguntas? Estamos aquí para ayudarte</p>
+                </header>
+                <form class="contact-form" id="contactForm" aria-label="Formulario de contacto" name="contact" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p class="hidden" style="display: none;">
+                        <label>No llenar si eres humano: <input name="bot-field"></label>
+                    </p>
+                    <div class="form-group">
+                        <input type="text" name="name" id="contact-name" required placeholder=" " aria-required="true">
+                        <label for="contact-name">Nombre</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" id="contact-email" required placeholder=" " aria-required="true">
+                        <label for="contact-email">Email</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" id="contact-message" required placeholder=" " rows="5" aria-required="true"></textarea>
+                        <label for="contact-message">Mensaje</label>
+                    </div>
+                    <button type="submit" class="btn btn-gold">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+        <div class="cart-header">
+            <h3 id="cart-title">Tu Carrito</h3>
+            <button class="close-cart" id="closeCart" aria-label="Cerrar carrito">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems" role="list" aria-live="polite"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal" aria-live="polite">€0</span>
+            </div>
+            <button class="btn btn-gold btn-full" id="checkoutBtn">Proceder al pago</button>
+        </div>
+    </aside>
+
+    <aside class="wishlist-sidebar" id="wishlistSidebar" role="dialog" aria-modal="true" aria-labelledby="wishlist-title" aria-hidden="true">
+        <div class="cart-header">
+            <h3 id="wishlist-title">Favoritos</h3>
+            <button class="close-cart" id="closeWishlist" aria-label="Cerrar favoritos">&times;</button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems" role="list" aria-live="polite"></div>
+    </aside>
+
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+
+    <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+        <div class="checkout-content">
+            <button class="close-modal" id="closeCheckout" aria-label="Cerrar checkout">&times;</button>
+            <h2 id="checkout-title">Finalizar Compra</h2>
+            <form class="checkout-form" id="checkoutForm" aria-label="Formulario de pago">
+                <div class="form-section">
+                    <h4>Información de envío</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" name="firstName" id="checkout-firstName" required placeholder=" " aria-required="true">
+                            <label for="checkout-firstName">Nombre</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="lastName" id="checkout-lastName" required placeholder=" " aria-required="true">
+                            <label for="checkout-lastName">Apellido</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" id="checkout-email" required placeholder=" " aria-required="true">
+                        <label for="checkout-email">Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="address" id="checkout-address" required placeholder=" " aria-required="true">
+                        <label for="checkout-address">Dirección</label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" name="city" id="checkout-city" required placeholder=" " aria-required="true">
+                            <label for="checkout-city">Ciudad</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="postal" id="checkout-postal" required placeholder=" " aria-required="true">
+                            <label for="checkout-postal">Código Postal</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h4>Pago</h4>
+                    <div class="form-group">
+                        <input type="text" name="card" id="checkout-card" required placeholder=" " maxlength="19" aria-required="true">
+                        <label for="checkout-card">Número de tarjeta</label>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" name="expiry" id="checkout-expiry" required placeholder=" " maxlength="5" aria-required="true">
+                            <label for="checkout-expiry">MM/AA</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="cvv" id="checkout-cvv" required placeholder=" " maxlength="3" aria-required="true">
+                            <label for="checkout-cvv">CVV</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-total">
+                    <span>Total a pagar:</span>
+                    <span id="checkoutTotal" aria-live="polite">€0</span>
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">Confirmar compra</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="checkout-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-hidden="true">
+        <div class="checkout-content" id="accountContent"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="assertive" aria-atomic="true">
+        <span id="toastMessage"></span>
+    </div>
+
+    <div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modal-product-name" aria-hidden="true">
+        <div class="product-modal-content">
+            <button class="close-modal" id="closeProductModal" aria-label="Cerrar">&times;</button>
+            <div class="product-modal-grid">
+                <div class="product-modal-image">
+                    <img id="modal-product-image" src="" alt="">
+                </div>
+                <div class="product-modal-details">
+                    <div class="product-modal-brand" id="modal-product-brand"></div>
+                    <h2 id="modal-product-name"></h2>
+                    <div class="product-modal-rating" id="modal-product-rating"></div>
+                    <div class="product-modal-price" id="modal-product-price"></div>
+                    <div class="product-modal-stock" id="modal-product-stock"></div>
+                    
+                    <div class="product-modal-section">
+                        <label>Color:</label>
+                        <div class="product-colors" id="modal-product-colors"></div>
+                    </div>
+                    
+                    <div class="product-modal-section">
+                        <label>Descripción</label>
+                        <p class="product-modal-description" id="modal-product-description"></p>
+                    </div>
+                    
+                    <div class="product-modal-section">
+                        <label>Características</label>
+                        <ul class="product-features" id="modal-product-features"></ul>
+                    </div>
+                    
+                    <div class="product-modal-actions">
+                        <button class="btn btn-gold" id="modal-add-to-cart">Añadir al carrito</button>
+                        <button class="modal-wishlist-btn" id="modal-wishlist-btn" aria-label="Añadir a favoritos">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-modal-reviews">
+                <h3>Reseñas de clientes</h3>
+                <div id="modal-reviews-list"></div>
+                <button class="btn-review-write" id="btnWriteReview">Escribir reseña</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="review-modal" id="reviewModal" role="dialog" aria-modal="true">
+        <div class="review-modal-content">
+            <button class="close-modal" id="closeReviewModal">&times;</button>
+            <h2>Escribir reseña</h2>
+            <p id="reviewProductName" style="color: var(--text-light); margin-bottom: 20px;"></p>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <input type="text" id="reviewName" required placeholder=" " aria-required="true">
+                    <label for="reviewName">Tu nombre</label>
+                </div>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-light); font-size: 0.875rem;">Valoración</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1">&#9734;</span>
+                        <span class="star" data-rating="2">&#9734;</span>
+                        <span class="star" data-rating="3">&#9734;</span>
+                        <span class="star" data-rating="4">&#9734;</span>
+                        <span class="star" data-rating="5">&#9734;</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea id="reviewComment" required placeholder=" " rows="4" aria-required="true"></textarea>
+                    <label for="reviewComment">Tu comentario</label>
+                </div>
+                <button type="submit" class="btn btn-gold btn-full">Enviar reseña</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>CHRONOS</h4>
+                    <p>Tu destino para relojes de lujo y elegancia atemporal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <nav aria-label="Navegación del pie">
+                        <ul>
+                            <li><a href="#hero">Inicio</a></li>
+                            <li><a href="#collection">Colección</a></li>
+                            <li><a href="#about">Nosotros</a></li>
+                            <li><a href="#contact">Contacto</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <address aria-label="Información de contacto">
+                        <ul>
+                            <li><a href="mailto:info@chronos.com">info@chronos.com</a></li>
+                            <li><a href="tel:+34900000000">+34 900 000 000</a></li>
+                            <li>Madrid, España</li>
+                        </ul>
+                    </address>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <nav aria-label="Navegación legal">
+                        <ul>
+                            <li><a href="legales.html#terminos">Términos</a></li>
+                            <li><a href="legales.html#privacidad">Privacidad</a></li>
+                            <li><a href="legales.html#cookies">Cookies</a></li>
+                            <li><a href="legales.html#envio">Envíos</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chronos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="confirmation-modal" id="confirmationModal" role="dialog" aria-modal="true">
+        <div class="confirmation-content">
+            <div class="confirmation-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+                </svg>
+            </div>
+            <h2>¡Gracias por tu compra!</h2>
+            <p>Tu pedido ha sido procesado exitosamente.</p>
+            <p class="order-total">Total: <span id="confirmationTotal">€0</span></p>
+            <div class="confirmation-actions">
+                <button class="btn btn-outline" onclick="closeConfirmation()">Seguir comprando</button>
+                <button class="btn btn-gold" onclick="viewOrders()">Ver mis pedidos</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Volver arriba" onclick="scrollToTop()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <div class="sticky-cart-bar" id="stickyCartBar">
+        <div class="sticky-cart-info">
+            <div class="sticky-cart-name" id="stickyProductName"></div>
+            <div class="sticky-cart-price" id="stickyProductPrice"></div>
+        </div>
+        <button class="btn btn-gold" id="stickyAddToCart">Añadir al carrito</button>
+    </div>
+
+    <div class="quick-view-modal" id="quickViewModal" role="dialog" aria-modal="true">
+        <div class="quick-view-content">
+            <button class="close-modal" id="closeQuickView">&times;</button>
+            <div class="quick-view-grid">
+                <div class="quick-view-image">
+                    <img id="quickViewImg" src="" alt="">
+                </div>
+                <div class="quick-view-details">
+                    <div class="quick-view-brand" id="quickViewBrand"></div>
+                    <h3 class="quick-view-name" id="quickViewName"></h3>
+                    <div class="quick-view-price" id="quickViewPrice"></div>
+                    <div class="quick-view-colors" id="quickViewColors"></div>
+                    <p class="product-modal-description" id="quickViewDesc"></p>
+                    <div class="quick-view-actions">
+                        <button class="btn btn-gold" id="quickViewAddToCart">Añadir al carrito</button>
+                        <button class="btn btn-outline" onclick="openProductModalFromQuickView()">Ver detalles</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters-sidebar" id="filtersSidebar">
+        <div class="filters-header">
+            <h3>Filtros</h3>
+            <button class="btn-close-filters" id="closeFilters">&times;</button>
+        </div>
+        <div class="filter-group">
+            <div class="filter-group-title">Rango de precio</div>
+            <div class="price-range">
+                <input type="number" id="priceMin" placeholder="Mín" min="0">
+                <span>a</span>
+                <input type="number" id="priceMax" placeholder="Máx" min="0">
+            </div>
+        </div>
+        <div class="filter-group">
+            <div class="filter-group-title">Marca</div>
+            <div class="filter-brand-list" id="brandFilters"></div>
+        </div>
+        <div class="filter-group">
+            <div class="filter-group-title">Material</div>
+            <div class="filter-material-list" id="materialFilters"></div>
+        </div>
+        <button class="btn-apply-filters" id="applyFilters">Aplicar filtros</button>
+    </div>
+    <div class="filters-overlay" id="filtersOverlay"></div>
+
+    <button class="btn-toggle-filters" id="toggleFilters" style="position: fixed; bottom: 80px; right: 24px; z-index: 998;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4zm0 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm0 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Filtros
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>
